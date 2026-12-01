@@ -131,7 +131,7 @@ export async function openViajeFormModal(viajeExistente = null, onSaved = null) 
             <input type="number" step="0.01" min="0.1" name="distancia_pactada_km" class="form-control" value="${v.distancia_pactada_km ?? 25}" required />
           </div>
           <div class="form-field">
-            <label>Tarifa Km Aplicada (S/) <span class="req">*</span></label>
+            <label>Tarifa Km Aplicada (Bs) <span class="req">*</span></label>
             <input type="number" step="0.01" min="0.01" name="tarifa_km_aplicada" class="form-control" value="${v.tarifa_km_aplicada ?? 8.5}" required />
           </div>
           <div class="form-field">
@@ -190,25 +190,25 @@ export async function openViajeFormModal(viajeExistente = null, onSaved = null) 
             <input type="number" min="0" name="minutos_estadia_excedente" class="form-control" value="${v.minutos_estadia_excedente ?? 0}" />
           </div>
           <div class="form-field">
-            <label>Penalización Estadía (S/)</label>
+            <label>Penalización Estadía (Bs)</label>
             <input type="number" step="0.01" min="0" name="monto_penalizacion_estadia" class="form-control" value="${v.monto_penalizacion_estadia ?? 0}" />
           </div>
 
           <div class="form-field">
-            <label>Subtotal Km (S/)</label>
+            <label>Subtotal Km (Bs)</label>
             <input type="number" step="0.01" min="0" name="subtotal_km" class="form-control" value="${v.subtotal_km ?? 0}" />
           </div>
           <div class="form-field">
-            <label>Monto Recargo &gt;5h (S/)</label>
+            <label>Monto Recargo &gt;5h (Bs)</label>
             <input type="number" step="0.01" min="0" name="monto_recargo_5h" class="form-control" value="${v.monto_recargo_5h ?? 0}" />
           </div>
           <div class="form-field">
-            <label>Monto Falso Flete (S/)</label>
+            <label>Monto Falso Flete (Bs)</label>
             <input type="number" step="0.01" min="0" name="monto_falso_flete" class="form-control" value="${v.monto_falso_flete ?? 0}" />
           </div>
 
           <div class="form-field">
-            <label>Total Viaje (S/)</label>
+            <label>Total Viaje (Bs)</label>
             <input type="number" step="0.01" min="0" name="total_viaje" class="form-control" value="${v.total_viaje ?? 0}" style="font-weight:700;" />
           </div>
           <div class="form-field" style="justify-content:end;">

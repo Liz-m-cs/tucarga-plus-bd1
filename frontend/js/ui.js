@@ -12,12 +12,12 @@ export function escapeHtml(value) {
 
 export function fmtMoney(val) {
   const num = Number(val || 0);
-  return `S/ ${num.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `Bs ${num.toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function fmtNum(val, decimals = 2) {
   if (val === null || val === undefined || val === "") return "—";
-  return Number(val).toLocaleString("es-PE", {
+  return Number(val).toLocaleString("es-BO", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
