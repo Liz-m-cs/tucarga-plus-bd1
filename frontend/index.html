@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuCarga+ · Torre de Control Logístico</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M1 3h15v13H1z" />
+            <path d="M16 8h4l3 3v5h-7V8z" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TuCarga<span>+</span></div>
+          <div class="brand-sub">Logística &amp; Flota · BD I</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Control</div>
+          <button class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Centro de Control</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Operaciones</div>
+          <button class="nav-item" data-view="viajes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h1m16 0h1M5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 12l2-5h10l3 5v5H3v-5z"/><path d="M15 7h4l2 5"/></svg>
+            <span>Viajes y Despacho</span>
+          </button>
+          <button class="nav-item" data-view="facturas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 9h4"/></svg>
+            <span>Facturación</span>
+          </button>
+          <button class="nav-item" data-view="registros">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>POD, Incidentes &amp; Carga</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Catálogos Maestros</div>
+          <button class="nav-item" data-view="clientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Clientes y Sitios</span>
+          </button>
+          <button class="nav-item" data-view="flota">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+            <span>Flota y Categorías</span>
+          </button>
+          <button class="nav-item" data-view="conductores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><path d="M16 11l2 2 4-4"/></svg>
+            <span>Conductores</span>
+          </button>
+          <button class="nav-item" data-view="materiales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            <span>Materiales</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Base de Datos</div>
+          <button class="nav-item" data-view="conexion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>PostgreSQL &amp; Esquema</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-tip">
+          <strong>12 Tablas Relacionales</strong>
+          <span>Esquema <code>DDL.sql</code> activo sin relevos</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="mobile-menu-btn" title="Menú">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Centro de Control</h1>
+            <p class="page-subtitle" id="page-subtitle">Resumen operativo del sistema logístico TuCarga+</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="db-pill" id="db-status-pill" title="Ver o configurar conexión PostgreSQL">
+            <span class="dot"></span>
+            <span id="db-pill-text">Verificando BD...</span>
+          </button>
+          <button class="btn btn-primary" id="topbar-new-trip-btn">+ Nuevo Viaje</button>
+        </div>
+      </header>
+
+      <main class="content-container" id="main-content">
+        <div class="loading-box">Cargando TuCarga+...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Global -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modal-title">Modal</h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button class="btn-icon" id="modal-close-btn" title="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer hidden" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
