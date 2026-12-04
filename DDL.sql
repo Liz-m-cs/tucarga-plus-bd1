@@ -38,7 +38,7 @@ CREATE TABLE direcciones (
     latitud DECIMAL(10,7) CHECK (latitud BETWEEN -90 AND 90),
     longitud DECIMAL(10,7) CHECK (longitud BETWEEN -180 AND 180),
     CONSTRAINT fk_direcciones_cliente
-        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente) ON DELETE RESTRICT
 );
 
 CREATE TABLE categorias_vehiculo (
@@ -63,7 +63,7 @@ CREATE TABLE vehiculos (
     limpieza_verificada BOOLEAN NOT NULL DEFAULT TRUE,
     estado VARCHAR(25) NOT NULL CHECK (estado IN ('disponible', 'en_transito', 'mantenimiento', 'fuera_servicio')),
     CONSTRAINT fk_vehiculos_categoria
-        FOREIGN KEY (id_categoria) REFERENCES categorias_vehiculo(id_categoria)
+        FOREIGN KEY (id_categoria) REFERENCES categorias_vehiculo(id_categoria) ON DELETE RESTRICT
 );
 
 CREATE TABLE conductores (
@@ -94,7 +94,7 @@ CREATE TABLE facturas (
     total_general DECIMAL(12,2) NOT NULL CHECK (total_general >= 0),
     estado_pago VARCHAR(20) NOT NULL CHECK (estado_pago IN ('pendiente', 'pagada', 'anulada')),
     CONSTRAINT fk_facturas_cliente
-        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente) ON DELETE RESTRICT
 );
 
 CREATE TABLE viajes (
@@ -129,19 +129,19 @@ CREATE TABLE viajes (
     monto_recargo_5h DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK (monto_recargo_5h >= 0),
     total_viaje DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (total_viaje >= 0),
     CONSTRAINT fk_viajes_cliente
-        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
+        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente) ON DELETE RESTRICT,
     CONSTRAINT fk_viajes_vehiculo
-        FOREIGN KEY (id_vehiculo) REFERENCES vehiculos(id_vehiculo),
+        FOREIGN KEY (id_vehiculo) REFERENCES vehiculos(id_vehiculo) ON DELETE RESTRICT,
     CONSTRAINT fk_viajes_conductor
-        FOREIGN KEY (id_conductor) REFERENCES conductores(id_conductor),
+        FOREIGN KEY (id_conductor) REFERENCES conductores(id_conductor) ON DELETE RESTRICT,
     CONSTRAINT fk_viajes_dir_origen
-        FOREIGN KEY (id_direccion_origen) REFERENCES direcciones(id_direccion),
+        FOREIGN KEY (id_direccion_origen) REFERENCES direcciones(id_direccion) ON DELETE RESTRICT,
     CONSTRAINT fk_viajes_dir_destino
-        FOREIGN KEY (id_direccion_destino) REFERENCES direcciones(id_direccion),
+        FOREIGN KEY (id_direccion_destino) REFERENCES direcciones(id_direccion) ON DELETE RESTRICT,
     CONSTRAINT fk_viajes_factura
-        FOREIGN KEY (id_factura) REFERENCES facturas(id_factura),
+        FOREIGN KEY (id_factura) REFERENCES facturas(id_factura) ON DELETE SET NULL,
     CONSTRAINT fk_viajes_backhaul
-        FOREIGN KEY (id_viaje_anterior_backhaul) REFERENCES viajes(id_viaje),
+        FOREIGN KEY (id_viaje_anterior_backhaul) REFERENCES viajes(id_viaje) ON DELETE SET NULL,
     CONSTRAINT chk_viajes_odometro_orden
         CHECK (odometro_fin IS NULL OR odometro_inicio IS NULL OR odometro_fin >= odometro_inicio),
     CONSTRAINT chk_viajes_fechas_ruta
@@ -159,9 +159,9 @@ CREATE TABLE detalle_carga_viaje (
     volumen_m3 DECIMAL(8,2) NOT NULL CHECK (volumen_m3 > 0),
     observaciones TEXT,
     CONSTRAINT fk_detalle_viaje
-        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje),
+        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje) ON DELETE CASCADE,
     CONSTRAINT fk_detalle_material
-        FOREIGN KEY (id_material) REFERENCES tipos_material(id_material)
+        FOREIGN KEY (id_material) REFERENCES tipos_material(id_material) ON DELETE RESTRICT
 );
 
 CREATE TABLE incidentes_viaje (
@@ -172,7 +172,7 @@ CREATE TABLE incidentes_viaje (
     fecha_hora_resolucion TIMESTAMP,
     descripcion TEXT NOT NULL,
     CONSTRAINT fk_incidente_viaje
-        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje),
+        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje) ON DELETE CASCADE,
     CONSTRAINT chk_incidente_fechas
         CHECK (fecha_hora_resolucion IS NULL OR fecha_hora_resolucion >= fecha_hora_inicio)
 );
@@ -188,7 +188,7 @@ CREATE TABLE evidencias_entrega_pod (
     latitud_gps DECIMAL(10,7) CHECK (latitud_gps IS NULL OR (latitud_gps BETWEEN -90 AND 90)),
     longitud_gps DECIMAL(10,7) CHECK (longitud_gps IS NULL OR (longitud_gps BETWEEN -180 AND 180)),
     CONSTRAINT fk_evidencia_viaje
-        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje)
+        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje) ON DELETE CASCADE
 );
 
 CREATE TABLE checklist_retorno_vehiculo (
@@ -200,7 +200,7 @@ CREATE TABLE checklist_retorno_vehiculo (
     observaciones_retorno TEXT,
     fecha_hora_inspeccion TIMESTAMP NOT NULL,
     CONSTRAINT fk_checklist_viaje
-        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje),
+        FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje) ON DELETE CASCADE,
     CONSTRAINT fk_checklist_vehiculo
-        FOREIGN KEY (id_vehiculo) REFERENCES vehiculos(id_vehiculo)
+        FOREIGN KEY (id_vehiculo) REFERENCES vehiculos(id_vehiculo) ON DELETE RESTRICT
 );
