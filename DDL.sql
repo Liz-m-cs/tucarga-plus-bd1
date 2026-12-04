@@ -2,7 +2,6 @@
 -- PROYECTO: TuCarga+ (Base de Datos I)
 -- ARCHIVO: 01_ddl_postgresql.sql
 -- MOTOR: PostgreSQL
--- NOTA: Sin entidad de relevos (no existen en la operación de TuCarga+).
 -- ============================================================================
 
 DROP TABLE IF EXISTS checklist_retorno_vehiculo CASCADE;
