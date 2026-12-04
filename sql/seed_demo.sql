@@ -1,114 +1,187 @@
 -- ============================================================================
--- PROYECTO: TuCarga+ (Base de Datos I)
--- ARCHIVO: sql/seed_demo.sql
--- DESCRIPCION: Datos de prueba realistas compatibles con DDL.sql (PostgreSQL)
+-- PROYECTO: TuCarga+ (Base de Datos I - Santa Cruz de la Sierra, Bolivia)
+-- ARCHIVO: 02_datos_prueba.sql
+-- MOTOR: PostgreSQL
+-- NOTA: Incluye  3 vehiculos y contexto de Santa Cruz,
+--       respetando todas las restricciones PK, FK, UNIQUE y CHECK de 01_ddl_postgresql.sql
 -- ============================================================================
 
-INSERT INTO clientes (id_cliente, identificacion_fiscal, razon_social, telefono, correo, limite_credito, requiere_anticipo, activo) VALUES
-(1, '20601234561', 'Constructora Horizonte Andino S.A.C.', '+51 984 112 200', 'logistica@horizonteandino.pe', 85000.00, TRUE, TRUE),
-(2, '20548899112', 'Inmobiliaria Pacífico Sur S.A.', '+51 987 440 310', 'compras@pacificosur.pe', 120000.00, FALSE, TRUE),
-(3, '20609988773', 'Vialidad y Obras del Norte E.I.R.L.', '+51 945 771 905', 'despachos@vialidadnorte.pe', 42000.00, TRUE, TRUE),
-(4, '20491122334', 'Prefabricados & Agregados del Centro S.A.C.', '+51 961 330 882', 'operaciones@prefacentro.pe', 15000.00, TRUE, FALSE);
+BEGIN;
 
-INSERT INTO direcciones (id_direccion, id_cliente, alias_sitio, tipo_zona, calle_referencia, restricciones_acceso, latitud, longitud) VALUES
-(1, 1, 'Cantera Km 18 Panamericana', 'urbana', 'Av. Industrial Parcela 18, Lurín', 'Ingreso solo camiones con tolva limpia, horario 06:00-18:00', -12.2734500, -76.8691200),
-(2, 1, 'Obra Residencial Miraflores', 'urbana', 'Calle Los Álamos 450, Miraflores', 'Altura máxima 3.8m en portón sur; descarga con vigía', -12.1191200, -77.0315400),
-(3, 2, 'Planta Concreto Chilca', 'urbana', 'Carretera Panamericana Sur Km 62, Chilca', 'Control de pesaje obligatorio en garita 2', -12.5198700, -76.7372100),
-(4, 2, 'Proyecto Puente Río Cañete', 'rural_retorno_vacio', 'Trocha Carrozable Sector San Luis Km 14', 'Vía afirmada, pendiente 9%, requiere doble tracción en lluvias', -13.0674500, -76.3521800),
-(5, 3, 'Almacén Central Trujillo', 'urbana', 'Av. Nicolás de Piérola 1120, Trujillo', 'Sin restricciones nocturnas', -8.0987600, -79.0286100),
-(6, 3, 'Campamento Minero Quiruvilca', 'rural_retorno_vacio', 'Carretera Sierra Norte Km 98, Quiruvilca', 'Altitud 4000 msnm, cadenas obligatorias en temporada húmeda', -7.9681100, -78.3164500);
-
-INSERT INTO categorias_vehiculo (id_categoria, nombre, capacidad_max_ton, capacidad_max_m3, categoria_licencia_requerida, tarifa_km_urbana, tarifa_km_rural_ida_vuelta, km_minimo_facturable, recargo_mas_5h_monto, tarifa_hora_estadia, minutos_gracia_estadia) VALUES
-(1, 'Volquete 15 m³', 22.00, 15.00, 'A-IIIb', 8.50, 12.20, 20.00, 180.00, 95.00, 45),
-(2, 'Camión Plataforma 30T', 30.00, 42.00, 'A-IIIc', 10.80, 15.60, 25.00, 240.00, 120.00, 45),
-(3, 'Furgón Ligero 8T', 8.00, 24.00, 'A-IIb', 5.90, 8.40, 15.00, 110.00, 65.00, 45);
-
-INSERT INTO vehiculos (id_vehiculo, id_categoria, placa, odometro_actual_km, limpieza_verificada, estado) VALUES
-(1, 1, 'B4K-812', 142580.50, TRUE, 'disponible'),
-(2, 1, 'C9M-404', 198310.00, TRUE, 'en_transito'),
-(3, 2, 'T2P-901', 87420.25, TRUE, 'disponible'),
-(4, 2, 'F7L-119', 265100.00, FALSE, 'mantenimiento'),
-(5, 3, 'A5R-330', 64120.00, TRUE, 'disponible');
-
-INSERT INTO conductores (id_conductor, documento_identidad, nombre_completo, numero_licencia, categoria_licencia, vencimiento_licencia, horas_conduccion_acumuladas, estado) VALUES
-(1, '44128901', 'Carlos Mendoza Quispe', 'Q44128901', 'A-IIIc', '2027-08-15', 38.50, 'activo'),
-(2, '45901234', 'Luis Alberto Ramos Vargas', 'Q45901234', 'A-IIIb', '2027-03-20', 41.00, 'activo'),
-(3, '47221980', 'Jorge Luis Huamán Paredes', 'Q47221980', 'A-IIb', '2026-12-28', 22.00, 'activo'),
-(4, '41880512', 'Marco Antonio Silva Torres', 'Q41880512', 'A-IIIc', '2026-10-10', 12.00, 'suspendido');
-
-INSERT INTO tipos_material (id_material, nombre, unidad_medida) VALUES
-(1, 'Arena Fina Lavada', 'm3'),
-(2, 'Piedra Chancada 1/2"', 'm3'),
-(3, 'Cemento Portland Tipo I (42.5 kg)', 'bolsas'),
-(4, 'Acero Corrugado 1/2"', 'varillas'),
-(5, 'Afirmado Compactado', 'toneladas');
-
-INSERT INTO facturas (id_factura, id_cliente, numero_factura, fecha_emision, subtotal_fletes, total_recargos_5h, total_penalizaciones, total_general, estado_pago) VALUES
-(1, 1, 'F001-000142', '2026-11-18', 1120.00, 180.00, 95.00, 1395.00, 'pagada'),
-(2, 2, 'F001-000143', '2026-11-25', 2280.00, 240.00, 0.00, 2520.00, 'pendiente');
-
-INSERT INTO viajes (
-    id_viaje, id_cliente, id_vehiculo, id_conductor, id_direccion_origen, id_direccion_destino,
-    id_factura, id_viaje_anterior_backhaul, estado, tipo_tarifa_ruta, porcentaje_anticipo, anticipo_pagado,
-    tarifa_km_aplicada, distancia_pactada_km, odometro_inicio, odometro_fin,
-    fecha_hora_inicio_ruta, fecha_hora_fin_ruta, minutos_detencion_averia,
-    fecha_hora_llegada_destino, fecha_hora_liberacion_vehiculo, minutos_estadia_excedente,
-    monto_penalizacion_estadia, monto_falso_flete, subtotal_km, aplica_recargo_5h, monto_recargo_5h, total_viaje
+-- 1. Clientes (NITs y empresas/obras en Santa Cruz de la Sierra)
+INSERT INTO clientes (
+    id_cliente, identificacion_fiscal, razon_social, telefono, correo,
+    limite_credito, requiere_anticipo, activo
 ) VALUES
-(1, 1, 1, 2, 1, 2, 1, NULL, 'facturado', 'solo_ida', 60.00, TRUE,
- 8.50, 32.00, 142516.00, 142548.50,
- '2026-11-16 07:30:00', '2026-11-16 13:15:00', 0,
- '2026-11-16 09:10:00', '2026-11-16 10:55:00', 60,
- 95.00, 0.00, 1120.00, TRUE, 180.00, 1395.00),
+    (1, '1024859029', 'Constructora Equipetrol S.R.L.', '+591 3 3421890', 'compras@equipetrolscz.bo', 85000.00, FALSE, TRUE),
+    (2, '2049183014', 'Desarrollos Norte Urubo S.A.', '+591 3 3567410', 'logistica@norteurubo.bo', 20000.00, TRUE, TRUE),
+    (3, '3087412018', 'Obras Civiles Warnes y Montero Ltda.', '+591 7 2198430', 'operaciones@civileswarnes.bo', 45000.00, TRUE, TRUE);
 
-(2, 2, 3, 1, 3, 4, 2, NULL, 'facturado', 'ida_y_vuelta', NULL, FALSE,
- 15.60, 146.15, 87274.00, 87420.25,
- '2026-11-23 06:00:00', '2026-11-23 12:20:00', 35,
- '2026-11-23 09:05:00', '2026-11-23 09:40:00', 0,
- 0.00, 0.00, 2280.00, TRUE, 240.00, 2520.00),
+-- 2. Direcciones en Santa Cruz de la Sierra y alrededores
+INSERT INTO direcciones (
+    id_direccion, id_cliente, alias_sitio, tipo_zona, calle_referencia,
+    restricciones_acceso, latitud, longitud
+) VALUES
+    (1, 1, 'Deposito Parque Industrial SCZ', 'urbana', 'Av. Parque Industrial, Manzano 14, Santa Cruz de la Sierra', 'Ingreso de carga pesada de 07:00 a 19:00', -17.7345120, -63.1428910),
+    (2, 1, 'Obra Condominio Las Palmas', 'urbana', 'Calle 4 Oeste, Barrio Las Palmas, entre 2do y 3er Anillo, SCZ', 'Calle angosta; prohibido ingreso de volquetas de gran porte tras las 18:00', -17.7921450, -63.1945120),
+    (3, 2, 'Acopio Puente Mario Foianini (Urubo)', 'urbana', 'Av. Metropoli, acceso Puente Foianini lado Santa Cruz', 'Control de peso y guia de remision en porteria', -17.7568900, -63.2087400),
+    (4, 2, 'Urbanizacion Colinas del Urubo', 'rural_retorno_vacio', 'Carretera a Porongo Km 6.5, zona Urubo, Santa Cruz', 'Tramo con pendiente y ripio; retorno sin carga garantizada', -17.8123400, -63.2654100),
+    (5, 3, 'Planta de Aridos Carretera al Norte', 'rural_retorno_vacio', 'Carretera al Norte Km 28, Warnes, Santa Cruz', 'Uso obligatorio de casco y botines en zona de carga', -17.5234100, -63.1689200),
+    (6, 3, 'Proyecto Vial Montero Norte', 'rural_retorno_vacio', 'Carretera al Norte Km 52, acceso a Montero, Santa Cruz', 'Horario restringido por trafico pesado y lluvias', -17.3456120, -63.2512300);
 
-(3, 1, 1, 2, 1, 2, NULL, 1, 'entregado', 'solo_ida', 50.00, TRUE,
- 8.50, 32.00, 142548.50, 142580.50,
- '2026-11-29 08:00:00', '2026-11-29 11:30:00', 0,
- '2026-11-29 09:20:00', '2026-11-29 10:25:00', 20,
- 31.67, 0.00, 272.00, FALSE, 0.00, 303.67),
+-- 3. Categorias de vehiculo (tarifas en Bs. / bolivianos)
+INSERT INTO categorias_vehiculo (
+    id_categoria, nombre, capacidad_max_ton, capacidad_max_m3,
+    categoria_licencia_requerida, tarifa_km_urbana, tarifa_km_rural_ida_vuelta,
+    km_minimo_facturable, recargo_mas_5h_monto, tarifa_hora_estadia,
+    minutos_gracia_estadia
+) VALUES
+    (1, 'Camion Chata / Plataforma Mediana', 8.00, 18.00, 'C', 14.50, 18.00, 15.00, 120.00, 50.00, 45),
+    (2, 'Volqueta Pesada', 16.00, 14.00, 'C', 19.00, 24.50, 20.00, 180.00, 75.00, 45);
 
-(4, 3, 2, 1, 5, 6, NULL, NULL, 'en_transito', 'ida_y_vuelta', 70.00, TRUE,
- 12.20, 135.00, 198310.00, NULL,
- '2026-12-01 06:15:00', NULL, 25,
- NULL, NULL, 0,
- 0.00, 0.00, 1647.00, FALSE, 0.00, 1647.00),
+-- 4. Vehiculos (EXACTAMENTE 3 VEHICULOS con placas bolivianas)
+INSERT INTO vehiculos (
+    id_vehiculo, id_categoria, placa, odometro_actual_km,
+    limpieza_verificada, estado
+) VALUES
+    (1, 1, '4182-PGT', 48250.40, TRUE, 'disponible'),
+    (2, 2, '2945-KLT', 76120.80, TRUE, 'en_transito'),
+    (3, 2, '5319-RND', 61490.00, FALSE, 'mantenimiento');
 
-(5, 2, 5, 3, 3, 2, NULL, NULL, 'programado', 'solo_ida', NULL, FALSE,
- 5.90, 48.00, NULL, NULL,
- NULL, NULL, 0,
- NULL, NULL, 0,
- 0.00, 0.00, 283.20, FALSE, 0.00, 283.20),
+-- 5. Conductores
+INSERT INTO conductores (
+    id_conductor, documento_identidad, nombre_completo, numero_licencia,
+    categoria_licencia, vencimiento_licencia, horas_conduccion_acumuladas, estado
+) VALUES
+    (1, '6284910-SC', 'Marco Antonio Rojas Justiniano', 'LIC-SC-6284910', 'C', '2028-09-15', 3.50, 'activo'),
+    (2, '5190342-SC', 'Limberth Quispe Mamani', 'LIC-SC-5190342', 'C', '2027-11-30', 6.00, 'activo'),
+    (3, '7412890-SC', 'Diego Armando Hurtado Parada', 'LIC-SC-7412890', 'C', '2027-05-20', 0.00, 'activo');
 
-(6, 3, 5, 3, 5, 1, NULL, NULL, 'cotizado', 'solo_ida', 50.00, FALSE,
- 5.90, 22.00, NULL, NULL,
- NULL, NULL, 0,
- NULL, NULL, 0,
- 0.00, 0.00, 129.80, FALSE, 0.00, 129.80);
+-- 6. Tipos de material de construccion
+INSERT INTO tipos_material (
+    id_material, nombre, unidad_medida
+) VALUES
+    (1, 'Cemento Portland IP-40 (bolsa 50 kg)', 'bolsa'),
+    (2, 'Fierro de construccion corrugado 12 mm', 'barra'),
+    (3, 'Arena fina lavada de rio', 'm3'),
+    (4, 'Ripio triturado para hormigon', 'm3');
 
-INSERT INTO detalle_carga_viaje (id_detalle, id_viaje, id_material, cantidad, peso_toneladas, volumen_m3, observaciones) VALUES
-(1, 1, 1, 12.00, 18.00, 12.00, 'Arena seca cubierta con lona'),
-(2, 2, 4, 420.00, 21.50, 14.00, 'Paquetes amarrados en 6 atados'),
-(3, 2, 3, 180.00, 7.65, 8.50, 'Pallets plastificados impermeables'),
-(4, 3, 2, 14.00, 20.30, 14.00, 'Piedra chancada lavada'),
-(5, 4, 5, 19.50, 19.50, 13.00, 'Afirmado para tramo sierra'),
-(6, 5, 3, 150.00, 6.38, 7.20, 'Entrega programada turno mañana');
+-- 7. Facturas (montos en Bs.)
+INSERT INTO facturas (
+    id_factura, id_cliente, numero_factura, fecha_emision,
+    subtotal_fletes, total_recargos_5h, total_penalizaciones,
+    total_general, estado_pago
+) VALUES
+    (1, 1, 'FAC-SCZ-000101', '2026-11-28', 435.00, 0.00, 0.00, 435.00, 'pagada'),
+    (2, 3, 'FAC-SCZ-000102', '2026-12-01', 2646.00, 180.00, 75.00, 2901.00, 'pendiente');
 
-INSERT INTO incidentes_viaje (id_incidente, id_viaje, tipo_incidente, fecha_hora_inicio, fecha_hora_resolucion, descripcion) VALUES
-(1, 2, 'averia_mecanica', '2026-11-23 07:45:00', '2026-11-23 08:20:00', 'Reajuste de manguera neumática de frenos en Km 45; 35 min descontados de ruta.'),
-(2, 4, 'acceso_bloqueado', '2026-12-01 09:10:00', NULL, 'Deslizamiento menor en acceso Km 84; esperando limpieza de maquinaria vial.');
+-- 8. Viajes (cubriendo estados, tarifas urbana/rural, anticipo, falso flete y backhaul)
+INSERT INTO viajes (
+    id_viaje, id_cliente, id_vehiculo, id_conductor,
+    id_direccion_origen, id_direccion_destino, id_factura,
+    id_viaje_anterior_backhaul, estado, tipo_tarifa_ruta,
+    porcentaje_anticipo, anticipo_pagado, tarifa_km_aplicada,
+    distancia_pactada_km, odometro_inicio, odometro_fin,
+    fecha_hora_inicio_ruta, fecha_hora_fin_ruta,
+    minutos_detencion_averia, fecha_hora_llegada_destino,
+    fecha_hora_liberacion_vehiculo, minutos_estadia_excedente,
+    monto_penalizacion_estadia, monto_falso_flete, subtotal_km,
+    aplica_recargo_5h, monto_recargo_5h, total_viaje
+) VALUES
+    (
+        1, 1, 1, 1,
+        1, 2, 1,
+        NULL, 'facturado', 'solo_ida',
+        NULL, FALSE, 14.50,
+        30.00, 48220.40, 48250.40,
+        '2026-11-27 08:00:00', '2026-11-27 10:15:00',
+        0, '2026-11-27 09:05:00',
+        '2026-11-27 09:40:00', 0,
+        0.00, 0.00, 435.00,
+        FALSE, 0.00, 435.00
+    ),
+    (
+        2, 3, 2, 2,
+        5, 6, 2,
+        NULL, 'facturado', 'ida_y_vuelta',
+        50.00, TRUE, 24.50,
+        108.00, 75960.80, 76072.80,
+        '2026-11-30 06:30:00', '2026-11-30 12:15:00',
+        25, '2026-11-30 08:45:00',
+        '2026-11-30 10:20:00', 50,
+        75.00, 0.00, 2646.00,
+        TRUE, 180.00, 2901.00
+    ),
+    (
+        3, 2, 2, 2,
+        3, 4, NULL,
+        NULL, 'en_transito', 'ida_y_vuelta',
+        60.00, TRUE, 24.50,
+        42.00, 76072.80, NULL,
+        '2026-12-04 08:30:00', NULL,
+        0, NULL,
+        NULL, 0,
+        0.00, 0.00, 1029.00,
+        FALSE, 0.00, 1029.00
+    ),
+    (
+        4, 2, 1, 1,
+        4, 1, NULL,
+        3, 'programado', 'solo_ida',
+        50.00, TRUE, 14.50,
+        38.00, NULL, NULL,
+        NULL, NULL,
+        0, NULL,
+        NULL, 0,
+        0.00, 0.00, 551.00,
+        FALSE, 0.00, 551.00
+    ),
+    (
+        5, 3, 3, 3,
+        5, 6, NULL,
+        NULL, 'falso_flete', 'ida_y_vuelta',
+        50.00, TRUE, 24.50,
+        108.00, 61450.00, 61490.00,
+        '2026-12-02 07:00:00', '2026-12-02 09:10:00',
+        0, '2026-12-02 08:15:00',
+        '2026-12-02 08:30:00', 0,
+        0.00, 450.00, 0.00,
+        FALSE, 0.00, 450.00
+    );
 
-INSERT INTO evidencias_entrega_pod (id_evidencia, id_viaje, url_foto_guia_sellada, url_foto_descarga_obra, nombre_receptor_obra, documento_receptor, fecha_hora_registro, latitud_gps, longitud_gps) VALUES
-(1, 1, 'https://storage.tucargaplus.local/pod/viaje1_guia.jpg', 'https://storage.tucargaplus.local/pod/viaje1_descarga.jpg', 'Ing. Valeria Soto Campos', '42991023', '2026-11-16 10:52:00', -12.1191200, -77.0315400),
-(2, 2, 'https://storage.tucargaplus.local/pod/viaje2_guia.jpg', 'https://storage.tucargaplus.local/pod/viaje2_descarga.jpg', 'Sup. Roberto Chávez', '40112233', '2026-11-23 09:38:00', -13.0674500, -76.3521800),
-(3, 3, 'https://storage.tucargaplus.local/pod/viaje3_guia.jpg', NULL, 'Arq. Sofía Paredes', '46118899', '2026-11-29 10:22:00', -12.1191300, -77.0315000);
+-- 9. Detalle de carga por viaje
+INSERT INTO detalle_carga_viaje (
+    id_detalle, id_viaje, id_material, cantidad,
+    peso_toneladas, volumen_m3, observaciones
+) VALUES
+    (1, 1, 1, 120.00, 6.00, 7.20, '120 bolsas de cemento en pallets'),
+    (2, 1, 2, 80.00, 1.50, 2.10, 'Barras de 12 mm amarradas'),
+    (3, 2, 4, 10.00, 14.50, 10.00, 'Ripio triturado para base vial'),
+    (4, 3, 3, 9.50, 13.80, 9.50, 'Arena fina lavada hacia zona Urubo');
 
-INSERT INTO checklist_retorno_vehiculo (id_checklist, id_viaje, id_vehiculo, tolva_limpia, sin_danos_maquinaria_cliente, observaciones_retorno, fecha_hora_inspeccion) VALUES
-(1, 1, 1, TRUE, TRUE, 'Retorno sin novedades, tolva lavada en base.', '2026-11-16 13:20:00'),
-(2, 2, 3, TRUE, TRUE, 'Plataforma inspeccionada, estrobos completos.', '2026-11-23 12:30:00'),
-(3, 3, 1, TRUE, TRUE, 'Listo para siguiente despacho.', '2026-11-29 11:40:00');
+-- 10. Incidentes en ruta
+INSERT INTO incidentes_viaje (
+    id_incidente, id_viaje, tipo_incidente, fecha_hora_inicio,
+    fecha_hora_resolucion, descripcion
+) VALUES
+    (1, 2, 'averia_mecanica', '2026-11-30 07:40:00', '2026-11-30 08:05:00', 'Ajuste de manguera de aire en freno de remolque en Carretera al Norte'),
+    (2, 5, 'acceso_bloqueado', '2026-12-02 08:15:00', '2026-12-02 08:30:00', 'Obra sin recepcion habilitada ni material listo para cargar; se registra falso flete');
+
+-- 11. Evidencias de entrega POD
+INSERT INTO evidencias_entrega_pod (
+    id_evidencia, id_viaje, url_foto_guia_sellada, url_foto_descarga_obra,
+    nombre_receptor_obra, documento_receptor, fecha_hora_registro,
+    latitud_gps, longitud_gps
+) VALUES
+    (1, 1, 'https://evidencias.tucarga.bo/pod/viaje_001_guia.jpg', 'https://evidencias.tucarga.bo/pod/viaje_001_obra.jpg', 'Carlos Mendoza Terceros', '4891203-SC', '2026-11-27 09:38:00', -17.7921500, -63.1945000),
+    (2, 2, 'https://evidencias.tucarga.bo/pod/viaje_002_guia.jpg', 'https://evidencias.tucarga.bo/pod/viaje_002_obra.jpg', 'Rosario Vargas Ayala', '3918472-SC', '2026-11-30 10:18:00', -17.3456200, -63.2512100);
+
+-- 12. Checklist de retorno de vehiculos
+INSERT INTO checklist_retorno_vehiculo (
+    id_checklist, id_viaje, id_vehiculo, tolva_limpia,
+    sin_danos_maquinaria_cliente, observaciones_retorno, fecha_hora_inspeccion
+) VALUES
+    (1, 1, 1, TRUE, TRUE, 'Unidad retorno limpia y sin novedades en obra Las Palmas', '2026-11-27 10:20:00'),
+    (2, 2, 2, TRUE, TRUE, 'Descarga completa en Montero; unidad lista para siguiente asignacion', '2026-11-30 12:25:00');
+
+COMMIT;
