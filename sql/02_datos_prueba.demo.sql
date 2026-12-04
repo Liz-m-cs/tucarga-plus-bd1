@@ -33,7 +33,7 @@ INSERT INTO direcciones (
 INSERT INTO categorias_vehiculo (
     id_categoria, nombre, capacidad_max_ton, capacidad_max_m3,
     categoria_licencia_requerida, tarifa_km_urbana, tarifa_km_rural_ida_vuelta,
-    km_minimo_facturable, recargo_mas_5h_monto, tarifa_hora_estadia,
+    km_minimo_facturable, recargo_mas_4h_monto, tarifa_hora_estadia,
     minutos_gracia_estadia
 ) VALUES
     (1, 'Camion Chata / Plataforma Mediana', 8.00, 18.00, 'C', 14.50, 18.00, 15.00, 120.00, 50.00, 45),
@@ -69,7 +69,7 @@ INSERT INTO tipos_material (
 -- 7. Facturas (montos en Bs.)
 INSERT INTO facturas (
     id_factura, id_cliente, numero_factura, fecha_emision,
-    subtotal_fletes, total_recargos_5h, total_penalizaciones,
+    subtotal_fletes, total_recargos_4h, total_penalizaciones,
     total_general, estado_pago
 ) VALUES
     (1, 1, 'FAC-SCZ-000101', '2026-11-28', 435.00, 0.00, 0.00, 435.00, 'pagada'),
@@ -86,7 +86,7 @@ INSERT INTO viajes (
     minutos_detencion_averia, fecha_hora_llegada_destino,
     fecha_hora_liberacion_vehiculo, minutos_estadia_excedente,
     monto_penalizacion_estadia, monto_falso_flete, subtotal_km,
-    aplica_recargo_5h, monto_recargo_5h, total_viaje
+    aplica_recargo_4h, monto_recargo_4h, total_viaje
 ) VALUES
     (
         1, 1, 1, 1,
